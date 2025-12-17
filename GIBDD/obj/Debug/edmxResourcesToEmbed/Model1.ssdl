@@ -1,0 +1,696 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище GIBDDModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Address">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Address" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="CarColors">
+    <Key>
+      <PropertyRef Name="ColorNum" />
+    </Key>
+    <Property Name="ColorNum" Type="int" Nullable="false" />
+    <Property Name="ColorCode" Type="nvarchar" MaxLength="10" />
+    <Property Name="IsMetallic" Type="bit" />
+    <Property Name="Id_ColorName" Type="int" />
+  </EntityType>
+  <EntityType Name="Cars">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="VIN" Type="nvarchar" MaxLength="17" />
+    <Property Name="Id_Manufacturer" Type="int" />
+    <Property Name="Id_Model" Type="int" />
+    <Property Name="Year" Type="int" />
+    <Property Name="Weight" Type="int" />
+    <Property Name="Id_Color" Type="int" />
+    <Property Name="Id_EngineType" Type="int" />
+    <Property Name="Id_TypeOfDrive" Type="int" />
+    <Property Name="Id_Driver" Type="int" />
+  </EntityType>
+  <EntityType Name="Categories">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="CategoryName" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="Colors">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="ColorNameRU" Type="nvarchar" MaxLength="50" />
+    <Property Name="ColorNameEN" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="ColorsName">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="NameRU" Type="nvarchar" MaxLength="50" />
+    <Property Name="NameEN" Type="nvarchar" MaxLength="50" />
+    <Property Name="Id_Color" Type="int" />
+  </EntityType>
+  <EntityType Name="Company">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="CompanyName" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Drivers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+    <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+    <Property Name="PassportSerial" Type="nvarchar" MaxLength="10" />
+    <Property Name="PassportNumber" Type="nvarchar" MaxLength="10" />
+    <Property Name="Postcode" Type="nvarchar" MaxLength="10" />
+    <Property Name="Id_Address" Type="int" />
+    <Property Name="Id_AddressLife" Type="int" />
+    <Property Name="Id_Company" Type="int" />
+    <Property Name="Id_JobName" Type="int" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="Photo" Type="nvarchar" MaxLength="100" />
+    <Property Name="Description" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="DTP">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="IdStatus" Type="int" />
+    <Property Name="Price" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="QuantityVictims" Type="int" />
+    <Property Name="Id_Region" Type="int" />
+    <Property Name="Date" Type="date" />
+    <Property Name="Time" Type="time" Precision="7" />
+    <Property Name="Notion" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="DTPCar">
+    <Key>
+      <PropertyRef Name="Id_DTP" />
+      <PropertyRef Name="Id_Car" />
+    </Key>
+    <Property Name="Id_DTP" Type="int" Nullable="false" />
+    <Property Name="Id_Car" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DTPDriver">
+    <Key>
+      <PropertyRef Name="Id_DTP" />
+      <PropertyRef Name="Id_Driver" />
+    </Key>
+    <Property Name="Id_DTP" Type="int" Nullable="false" />
+    <Property Name="Id_Driver" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DTPDTPStatus">
+    <Key>
+      <PropertyRef Name="Id_DTP" />
+      <PropertyRef Name="Id_DTPStatus" />
+    </Key>
+    <Property Name="Id_DTP" Type="int" Nullable="false" />
+    <Property Name="Id_DTPStatus" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DTPPhoto">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Id_DTP" Type="int" />
+    <Property Name="Photo" Type="nvarchar" MaxLength="4000" />
+  </EntityType>
+  <EntityType Name="DTPStatus">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="EngineTypes">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="TypeEN" Type="nvarchar" MaxLength="20" />
+    <Property Name="TypeRU" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="JobName">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="JobName" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Licenses">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="LicenceDate" Type="date" />
+    <Property Name="ExpireDate" Type="date" />
+    <Property Name="LicenceSeries" Type="nvarchar" MaxLength="10" />
+    <Property Name="LicenceNumber" Type="nvarchar" MaxLength="20" />
+    <Property Name="Id_Driver" Type="int" />
+  </EntityType>
+  <EntityType Name="LicensesCategory">
+    <Key>
+      <PropertyRef Name="Id_Licenses" />
+      <PropertyRef Name="Id_Category" />
+    </Key>
+    <Property Name="Id_Licenses" Type="int" Nullable="false" />
+    <Property Name="Id_Category" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LicensesLicensesStatus">
+    <Key>
+      <PropertyRef Name="Id_Licenses" />
+      <PropertyRef Name="Id_LicensesStatus" />
+    </Key>
+    <Property Name="Id_Licenses" Type="int" Nullable="false" />
+    <Property Name="Id_LicensesStatus" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LicensesStatus">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="StatusName" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Manufacture">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Manufacturer" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Model">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="ModelName" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Regions">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="RegionNameEN" Type="nvarchar" MaxLength="100" />
+    <Property Name="RegionNameRU" Type="nvarchar" MaxLength="100" />
+    <Property Name="SubjectCode" Type="int" />
+    <Property Name="OKATOCode" Type="nvarchar" MaxLength="20" />
+    <Property Name="ISO31662" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="RegionsCodes">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="RegionCode" Type="int" />
+    <Property Name="Id_Region" Type="int" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="TypeOfDrive">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="TypeName" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK__CarColors__Id_Co__4F7CD00D">
+    <End Role="ColorsName" Type="Self.ColorsName" Multiplicity="0..1" />
+    <End Role="CarColors" Type="Self.CarColors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ColorsName">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="CarColors">
+        <PropertyRef Name="Id_ColorName" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Cars__EngineType__5535A963">
+    <End Role="EngineTypes" Type="Self.EngineTypes" Multiplicity="0..1" />
+    <End Role="Cars" Type="Self.Cars" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="EngineTypes">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Cars">
+        <PropertyRef Name="Id_EngineType" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Cars__Id_Color__5441852A">
+    <End Role="CarColors" Type="Self.CarColors" Multiplicity="0..1" />
+    <End Role="Cars" Type="Self.Cars" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CarColors">
+        <PropertyRef Name="ColorNum" />
+      </Principal>
+      <Dependent Role="Cars">
+        <PropertyRef Name="Id_Color" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Cars__IdDriverFK__571DF1D5">
+    <End Role="Drivers" Type="Self.Drivers" Multiplicity="0..1" />
+    <End Role="Cars" Type="Self.Cars" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Drivers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Cars">
+        <PropertyRef Name="Id_Driver" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Cars__Manufactur__52593CB8">
+    <End Role="Manufacture" Type="Self.Manufacture" Multiplicity="0..1" />
+    <End Role="Cars" Type="Self.Cars" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Manufacture">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Cars">
+        <PropertyRef Name="Id_Manufacturer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Cars__ModelFK__534D60F1">
+    <End Role="Model" Type="Self.Model" Multiplicity="0..1" />
+    <End Role="Cars" Type="Self.Cars" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Model">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Cars">
+        <PropertyRef Name="Id_Model" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Cars__TypeOfDriv__5629CD9C">
+    <End Role="TypeOfDrive" Type="Self.TypeOfDrive" Multiplicity="0..1" />
+    <End Role="Cars" Type="Self.Cars" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TypeOfDrive">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Cars">
+        <PropertyRef Name="Id_TypeOfDrive" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ColorsNam__Id_Co__4CA06362">
+    <End Role="Colors" Type="Self.Colors" Multiplicity="0..1" />
+    <End Role="ColorsName" Type="Self.ColorsName" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Colors">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ColorsName">
+        <PropertyRef Name="Id_Color" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Drivers__Address__2F10007B">
+    <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+    <End Role="Drivers" Type="Self.Drivers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Address">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Drivers">
+        <PropertyRef Name="Id_Address" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Drivers__Address__300424B4">
+    <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+    <End Role="Drivers" Type="Self.Drivers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Address">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Drivers">
+        <PropertyRef Name="Id_AddressLife" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Drivers__Company__30F848ED">
+    <End Role="Company" Type="Self.Company" Multiplicity="0..1" />
+    <End Role="Drivers" Type="Self.Drivers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Drivers">
+        <PropertyRef Name="Id_Company" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Drivers__JobName__31EC6D26">
+    <End Role="JobName" Type="Self.JobName" Multiplicity="0..1" />
+    <End Role="Drivers" Type="Self.Drivers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="JobName">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Drivers">
+        <PropertyRef Name="Id_JobName" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTP__Id_Region__5CD6CB2B">
+    <End Role="Regions" Type="Self.Regions" Multiplicity="0..1" />
+    <End Role="DTP" Type="Self.DTP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Regions">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTP">
+        <PropertyRef Name="Id_Region" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTP__IdStatus__5BE2A6F2">
+    <End Role="DTPStatus" Type="Self.DTPStatus" Multiplicity="0..1" />
+    <End Role="DTP" Type="Self.DTP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DTPStatus">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTP">
+        <PropertyRef Name="IdStatus" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTPCar__Id_Car__60A75C0F">
+    <End Role="Cars" Type="Self.Cars" Multiplicity="1" />
+    <End Role="DTPCar" Type="Self.DTPCar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Cars">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTPCar">
+        <PropertyRef Name="Id_Car" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTPCar__Id_DTP__5FB337D6">
+    <End Role="DTP" Type="Self.DTP" Multiplicity="1" />
+    <End Role="DTPCar" Type="Self.DTPCar" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DTP">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTPCar">
+        <PropertyRef Name="Id_DTP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTPDriver__Id_Dr__6477ECF3">
+    <End Role="Drivers" Type="Self.Drivers" Multiplicity="1" />
+    <End Role="DTPDriver" Type="Self.DTPDriver" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Drivers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTPDriver">
+        <PropertyRef Name="Id_Driver" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTPDriver__Id_DT__6383C8BA">
+    <End Role="DTP" Type="Self.DTP" Multiplicity="1" />
+    <End Role="DTPDriver" Type="Self.DTPDriver" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DTP">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTPDriver">
+        <PropertyRef Name="Id_DTP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTPDTPSta__Id_DT__6754599E">
+    <End Role="DTP" Type="Self.DTP" Multiplicity="1" />
+    <End Role="DTPDTPStatus" Type="Self.DTPDTPStatus" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DTP">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTPDTPStatus">
+        <PropertyRef Name="Id_DTP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTPDTPSta__Id_DT__68487DD7">
+    <End Role="DTPStatus" Type="Self.DTPStatus" Multiplicity="1" />
+    <End Role="DTPDTPStatus" Type="Self.DTPDTPStatus" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DTPStatus">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTPDTPStatus">
+        <PropertyRef Name="Id_DTPStatus" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DTPPhoto__Id_DTP__6B24EA82">
+    <End Role="DTP" Type="Self.DTP" Multiplicity="0..1" />
+    <End Role="DTPPhoto" Type="Self.DTPPhoto" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DTP">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="DTPPhoto">
+        <PropertyRef Name="Id_DTP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Licenses__Id_Dri__38996AB5">
+    <End Role="Drivers" Type="Self.Drivers" Multiplicity="0..1" />
+    <End Role="Licenses" Type="Self.Licenses" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Drivers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Licenses">
+        <PropertyRef Name="Id_Driver" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LicensesC__Id_Ca__3C69FB99">
+    <End Role="Categories" Type="Self.Categories" Multiplicity="1" />
+    <End Role="LicensesCategory" Type="Self.LicensesCategory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Categories">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="LicensesCategory">
+        <PropertyRef Name="Id_Category" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LicensesC__Id_Li__3B75D760">
+    <End Role="Licenses" Type="Self.Licenses" Multiplicity="1" />
+    <End Role="LicensesCategory" Type="Self.LicensesCategory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Licenses">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="LicensesCategory">
+        <PropertyRef Name="Id_Licenses" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LicensesL__Id_Li__3F466844">
+    <End Role="Licenses" Type="Self.Licenses" Multiplicity="1" />
+    <End Role="LicensesLicensesStatus" Type="Self.LicensesLicensesStatus" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Licenses">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="LicensesLicensesStatus">
+        <PropertyRef Name="Id_Licenses" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LicensesL__Id_Li__403A8C7D">
+    <End Role="LicensesStatus" Type="Self.LicensesStatus" Multiplicity="1" />
+    <End Role="LicensesLicensesStatus" Type="Self.LicensesLicensesStatus" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LicensesStatus">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="LicensesLicensesStatus">
+        <PropertyRef Name="Id_LicensesStatus" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__RegionsCo__Regio__267ABA7A">
+    <End Role="Regions" Type="Self.Regions" Multiplicity="0..1" />
+    <End Role="RegionsCodes" Type="Self.RegionsCodes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Regions">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="RegionsCodes">
+        <PropertyRef Name="Id_Region" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище GIBDDModelContainer">
+    <EntitySet Name="Address" EntityType="Self.Address" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CarColors" EntityType="Self.CarColors" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Cars" EntityType="Self.Cars" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Categories" EntityType="Self.Categories" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Colors" EntityType="Self.Colors" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ColorsName" EntityType="Self.ColorsName" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Company" EntityType="Self.Company" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Drivers" EntityType="Self.Drivers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DTP" EntityType="Self.DTP" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DTPCar" EntityType="Self.DTPCar" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DTPDriver" EntityType="Self.DTPDriver" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DTPDTPStatus" EntityType="Self.DTPDTPStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DTPPhoto" EntityType="Self.DTPPhoto" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DTPStatus" EntityType="Self.DTPStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="EngineTypes" EntityType="Self.EngineTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="JobName" EntityType="Self.JobName" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Licenses" EntityType="Self.Licenses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LicensesCategory" EntityType="Self.LicensesCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LicensesLicensesStatus" EntityType="Self.LicensesLicensesStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LicensesStatus" EntityType="Self.LicensesStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Manufacture" EntityType="Self.Manufacture" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Model" EntityType="Self.Model" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Regions" EntityType="Self.Regions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RegionsCodes" EntityType="Self.RegionsCodes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TypeOfDrive" EntityType="Self.TypeOfDrive" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__CarColors__Id_Co__4F7CD00D" Association="Self.FK__CarColors__Id_Co__4F7CD00D">
+      <End Role="ColorsName" EntitySet="ColorsName" />
+      <End Role="CarColors" EntitySet="CarColors" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Cars__EngineType__5535A963" Association="Self.FK__Cars__EngineType__5535A963">
+      <End Role="EngineTypes" EntitySet="EngineTypes" />
+      <End Role="Cars" EntitySet="Cars" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Cars__Id_Color__5441852A" Association="Self.FK__Cars__Id_Color__5441852A">
+      <End Role="CarColors" EntitySet="CarColors" />
+      <End Role="Cars" EntitySet="Cars" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Cars__IdDriverFK__571DF1D5" Association="Self.FK__Cars__IdDriverFK__571DF1D5">
+      <End Role="Drivers" EntitySet="Drivers" />
+      <End Role="Cars" EntitySet="Cars" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Cars__Manufactur__52593CB8" Association="Self.FK__Cars__Manufactur__52593CB8">
+      <End Role="Manufacture" EntitySet="Manufacture" />
+      <End Role="Cars" EntitySet="Cars" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Cars__ModelFK__534D60F1" Association="Self.FK__Cars__ModelFK__534D60F1">
+      <End Role="Model" EntitySet="Model" />
+      <End Role="Cars" EntitySet="Cars" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Cars__TypeOfDriv__5629CD9C" Association="Self.FK__Cars__TypeOfDriv__5629CD9C">
+      <End Role="TypeOfDrive" EntitySet="TypeOfDrive" />
+      <End Role="Cars" EntitySet="Cars" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ColorsNam__Id_Co__4CA06362" Association="Self.FK__ColorsNam__Id_Co__4CA06362">
+      <End Role="Colors" EntitySet="Colors" />
+      <End Role="ColorsName" EntitySet="ColorsName" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Drivers__Address__2F10007B" Association="Self.FK__Drivers__Address__2F10007B">
+      <End Role="Address" EntitySet="Address" />
+      <End Role="Drivers" EntitySet="Drivers" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Drivers__Address__300424B4" Association="Self.FK__Drivers__Address__300424B4">
+      <End Role="Address" EntitySet="Address" />
+      <End Role="Drivers" EntitySet="Drivers" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Drivers__Company__30F848ED" Association="Self.FK__Drivers__Company__30F848ED">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="Drivers" EntitySet="Drivers" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Drivers__JobName__31EC6D26" Association="Self.FK__Drivers__JobName__31EC6D26">
+      <End Role="JobName" EntitySet="JobName" />
+      <End Role="Drivers" EntitySet="Drivers" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTP__Id_Region__5CD6CB2B" Association="Self.FK__DTP__Id_Region__5CD6CB2B">
+      <End Role="Regions" EntitySet="Regions" />
+      <End Role="DTP" EntitySet="DTP" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTP__IdStatus__5BE2A6F2" Association="Self.FK__DTP__IdStatus__5BE2A6F2">
+      <End Role="DTPStatus" EntitySet="DTPStatus" />
+      <End Role="DTP" EntitySet="DTP" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTPCar__Id_Car__60A75C0F" Association="Self.FK__DTPCar__Id_Car__60A75C0F">
+      <End Role="Cars" EntitySet="Cars" />
+      <End Role="DTPCar" EntitySet="DTPCar" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTPCar__Id_DTP__5FB337D6" Association="Self.FK__DTPCar__Id_DTP__5FB337D6">
+      <End Role="DTP" EntitySet="DTP" />
+      <End Role="DTPCar" EntitySet="DTPCar" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTPDriver__Id_Dr__6477ECF3" Association="Self.FK__DTPDriver__Id_Dr__6477ECF3">
+      <End Role="Drivers" EntitySet="Drivers" />
+      <End Role="DTPDriver" EntitySet="DTPDriver" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTPDriver__Id_DT__6383C8BA" Association="Self.FK__DTPDriver__Id_DT__6383C8BA">
+      <End Role="DTP" EntitySet="DTP" />
+      <End Role="DTPDriver" EntitySet="DTPDriver" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTPDTPSta__Id_DT__6754599E" Association="Self.FK__DTPDTPSta__Id_DT__6754599E">
+      <End Role="DTP" EntitySet="DTP" />
+      <End Role="DTPDTPStatus" EntitySet="DTPDTPStatus" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTPDTPSta__Id_DT__68487DD7" Association="Self.FK__DTPDTPSta__Id_DT__68487DD7">
+      <End Role="DTPStatus" EntitySet="DTPStatus" />
+      <End Role="DTPDTPStatus" EntitySet="DTPDTPStatus" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DTPPhoto__Id_DTP__6B24EA82" Association="Self.FK__DTPPhoto__Id_DTP__6B24EA82">
+      <End Role="DTP" EntitySet="DTP" />
+      <End Role="DTPPhoto" EntitySet="DTPPhoto" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Licenses__Id_Dri__38996AB5" Association="Self.FK__Licenses__Id_Dri__38996AB5">
+      <End Role="Drivers" EntitySet="Drivers" />
+      <End Role="Licenses" EntitySet="Licenses" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LicensesC__Id_Ca__3C69FB99" Association="Self.FK__LicensesC__Id_Ca__3C69FB99">
+      <End Role="Categories" EntitySet="Categories" />
+      <End Role="LicensesCategory" EntitySet="LicensesCategory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LicensesC__Id_Li__3B75D760" Association="Self.FK__LicensesC__Id_Li__3B75D760">
+      <End Role="Licenses" EntitySet="Licenses" />
+      <End Role="LicensesCategory" EntitySet="LicensesCategory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LicensesL__Id_Li__3F466844" Association="Self.FK__LicensesL__Id_Li__3F466844">
+      <End Role="Licenses" EntitySet="Licenses" />
+      <End Role="LicensesLicensesStatus" EntitySet="LicensesLicensesStatus" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LicensesL__Id_Li__403A8C7D" Association="Self.FK__LicensesL__Id_Li__403A8C7D">
+      <End Role="LicensesStatus" EntitySet="LicensesStatus" />
+      <End Role="LicensesLicensesStatus" EntitySet="LicensesLicensesStatus" />
+    </AssociationSet>
+    <AssociationSet Name="FK__RegionsCo__Regio__267ABA7A" Association="Self.FK__RegionsCo__Regio__267ABA7A">
+      <End Role="Regions" EntitySet="Regions" />
+      <End Role="RegionsCodes" EntitySet="RegionsCodes" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8feba516e61f463aadf53dfc5f6a8a99" Name="Diagram1">
+        <EntityTypeShape EntityType="GIBDDModel.Address" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.CarColors" Width="1.5" PointX="3" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Cars" Width="1.5" PointX="5.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Categories" Width="1.5" PointX="6" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Colors" Width="1.5" PointX="1.5" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.ColorsName" Width="1.5" PointX="0.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Company" Width="1.5" PointX="0.75" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Drivers" Width="1.5" PointX="3" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.DTP" Width="1.5" PointX="7.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.DTPPhoto" Width="1.5" PointX="9.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.DTPStatus" Width="1.5" PointX="9.75" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.EngineTypes" Width="1.5" PointX="3" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.JobName" Width="1.5" PointX="0.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Licenses" Width="1.5" PointX="8.25" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.LicensesStatus" Width="1.5" PointX="10.5" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Manufacture" Width="1.5" PointX="3" PointY="20" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Model" Width="1.5" PointX="3" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.Regions" Width="1.5" PointX="5.25" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.RegionsCodes" Width="1.5" PointX="7.5" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.sysdiagrams" Width="1.5" PointX="9.75" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GIBDDModel.TypeOfDrive" Width="1.5" PointX="3" PointY="24.625" IsExpanded="true" />
+        <AssociationConnector Association="GIBDDModel.FK__Drivers__Address__2F10007B" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Drivers__Address__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__CarColors__Id_Co__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Cars__Id_Color__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Cars__EngineType__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Cars__IdDriverFK__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Cars__Manufactur__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Cars__ModelFK__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Cars__TypeOfDriv__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__ColorsNam__Id_Co__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Drivers__Company__30F848ED" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Drivers__JobName__31EC6D26" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__Licenses__Id_Dri__38996AB5" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__DTP__Id_Region__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__DTP__IdStatus__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__DTPPhoto__Id_DTP__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.FK__RegionsCo__Regio__267ABA7A" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.DTPCar" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.DTPDriver" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.DTPDTPStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.LicensesCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="GIBDDModel.LicensesLicensesStatus" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,40 @@
+﻿<Window x:Class="GIBDD.CarEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GIBDD"
+        mc:Ignorable="d"
+        Title="CarEditWindow" Height="650" Width="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Width="500" Margin="0,40,0,0">
+            <Label Content="Изменение транспорта" FontSize="36" HorizontalAlignment="Center"/>
+            <Label Content="ВИН"/>
+            <TextBox x:Name="VinTextBox" Text="{Binding VIN}" IsEnabled="False"/>
+            <Label Content="Производитель"/>
+            <ComboBox x:Name="ManufacturerNameComboBox" SelectedItem="{Binding Manufacture}" DisplayMemberPath="Manufacturer"/>
+            <Label Content="Модель"/>
+            <ComboBox x:Name="ModelComboBox" SelectedItem="{Binding Model}" DisplayMemberPath="ModelName"/>
+            <Label Content="Год производсива"/>
+            <TextBox x:Name="YearTextBox" Text="{Binding Year}"/>
+            <Label Content="Вес"/>
+            <TextBox x:Name="WeightTextBox" Text="{Binding Weight}"/>
+            <Label Content="Код цвета"/>
+            <ComboBox x:Name="CarColorComboBox" SelectedItem="{Binding CarColors}" DisplayMemberPath="ColorCode"/>
+            <Label Content="Тип двигателя"/>
+            <ComboBox x:Name="EngineTypeComboBox" SelectedItem="{Binding EngineTypes}" DisplayMemberPath="TypeRU"/>
+            <Label Content="Тип привода"/>
+            <ComboBox x:Name="TypeOfDriveComboBox" SelectedItem="{Binding TypeOfDrive}" DisplayMemberPath="TypeName"/>
+            <Label Content="Водитель"/>
+            <ComboBox x:Name="DriverComboBox" SelectedItem="{Binding Drivers}" DisplayMemberPath="PassportNumber"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Width="Auto" Margin="0,40,0,0">
+            <Button Width="150"  Content="Сохранить" Height="50" Margin="0,0,0,0" Click="SaveChangesButton_Click"/>
+            <Button Width="150" Content="Отмена" Height="50" Margin="10,0,0,0" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
